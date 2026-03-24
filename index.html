@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinical Nutrition & Bone Support Context (Patient Summary)</title>
+  <meta name="description" content="Patient-specific context for GI history, long-term cholestyramine use, weight loss and bone health: discussion guide for clinicians." />
+  <style>
+    :root{
+      --bg: #dff3f5;
+      --card: #ffffff;
+      --text: #0b2a2f;
+      --muted: #5d7d83;
+      --brand: #2aa6b4;
+      --accent: #7ee2b8;
+      --ring: rgba(45, 182, 196, .25);
+      --shadow: 0 18px 40px rgba(7, 30, 36, .12), 0 4px 10px rgba(7, 30, 36, .06);
+      --warn: #b45309;
+      --warnbg: #fffbeb;
+      --ok: #065f46;
+      --okbg: #ecfdf5;
+      --info: #1d4ed8;
+      --infobg: #eef2ff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at top left,#f4fcff 0,#dff3f5 32%,#c4e4eb 72%,#9fc7d1 100%);
+      line-height:1.6;
+      padding: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .page{ max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .site-header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:20px; }
+    .site-title{ font-weight:800; letter-spacing:.03em; text-transform:uppercase; font-size:13px; color:var(--muted); }
+    h1{ margin:0 0 6px; font-size:28px; }
+    .subtitle{ margin:0; font-size:16px; color:var(--muted); }
+    .meta-row{ margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .chip{
+      display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px;
+      background:rgba(255,255,255,.75); box-shadow:0 1px 2px rgba(0,0,0,.05);
+      font-size:13px; color:var(--muted); white-space:nowrap;
+    }
+    .pill{
+      display:inline-flex; flex-direction:column; align-items:flex-end; gap:4px; padding:8px 12px;
+      border-radius:999px; background:rgba(255,255,255,.7); box-shadow:0 1px 2px rgba(0,0,0,.05);
+      font-size:13px; color:var(--muted); text-align:right;
+    }
+    .pill strong{ font-size:14px; }
+    .pill .brand-mark{ font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:#0f766e; font-weight:700; }
+
+    .panel{
+      background:rgba(255,255,255,.86); border-radius:18px; padding:16px 16px 18px;
+      box-shadow:var(--shadow); backdrop-filter:blur(10px);
+    }
+    .tabs{
+      display:flex; gap:10px; margin-bottom:14px; border-radius:999px; padding:3px;
+      background:rgba(255,255,255,0.8); box-shadow:0 1px 3px rgba(15,23,42,0.08); overflow:auto;
+    }
+    .tab-button{
+      flex:1; border:none; border-radius:999px; padding:8px 14px; font-size:14px;
+      background:linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); color:#00695c;
+      cursor:pointer; font-weight:700; white-space:nowrap; transition:all .2s ease;
+      border:2px solid #80cbc4; box-shadow:0 2px 4px rgba(0,105,92,0.1); min-width: 150px;
+    }
+    .tab-button:hover{
+      background:linear-gradient(135deg, #b2dfdb 0%, #80cbc4 100%);
+      border-color:#00897b; transform:translateY(-1px); box-shadow:0 4px 8px rgba(0,105,92,0.2);
+    }
+    .tab-button.active{ background:#0f766e; color:white; box-shadow:0 0 0 1px rgba(15,118,110,.2); }
+
+    .panel-header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+    .panel-title{ font-size:18px; font-weight:800; }
+    .panel-note{ font-size:14px; color:var(--muted); line-height:1.5; }
+
+    .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; margin-top:12px; }
+    .card{
+      background:rgba(255,255,255,.92); border-radius:14px; padding:12px;
+      box-shadow:0 8px 20px rgba(15,23,42,.12); border:1px solid rgba(148,163,184,.35);
+    }
+    .card h3{ margin:0 0 8px; font-size:15px; }
+    .muted{ color:var(--muted); font-size:13px; }
+
+    .tag{
+      display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:4px 10px;
+      border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.01em;
+    }
+    .tag.warn{ background:var(--warnbg); color:var(--warn); }
+    .tag.ok{ background:var(--okbg); color:var(--ok); }
+    .tag.info{ background:var(--infobg); color:var(--info); }
+
+    .details{
+      margin-top:16px; background:rgba(255,255,255,.98); border-radius:14px;
+      padding:14px 14px 16px; border:1px solid rgba(148,163,184,.4);
+      box-shadow:0 10px 26px rgba(15,23,42,.16);
+    }
+    .details-header{ display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .details-title{ font-size:17px; font-weight:900; margin-bottom:3px; }
+    .details-sub{ font-size:14px; color:var(--muted); }
+
+    .btn-row{ margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; }
+    .btn{
+      border:none; border-radius:999px; font-size:13px; padding:8px 12px; cursor:pointer;
+      display:inline-flex; align-items:center; gap:6px; background:#0f766e; color:white;
+      transition:all .2s ease; font-weight:800;
+    }
+    .btn:hover{ background:#0d6660; transform:translateY(-1px); }
+    .btn.secondary{ background:#e5e7eb; color:#374151; }
+    .btn.ghost{ background:rgba(255,255,255,.7); color:#0f766e; border:1px solid rgba(15,118,110,.25); }
+
+    .callout{
+      margin-top:10px; padding:10px 12px; border-radius:12px;
+      border:1px solid rgba(148,163,184,.35); background:rgba(255,255,255,.8);
+      color:var(--text); font-size:14px;
+    }
+    .callout strong{ color:#0f766e; }
+
+    .list{ margin:10px 0 0; padding-left:18px; color:var(--text); font-size:14px; }
+    .list li{ margin:6px 0; }
+
+    .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:12px; }
+    @media (max-width: 820px){ h1{font-size:24px;} .two-col{ grid-template-columns:1fr; } }
+
+    table{ width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+    th,td{ padding:8px 6px; text-align:left; border-bottom:1px solid #e5e7eb; vertical-align:top; }
+    th{ font-size:12px; color:#6b7280; text-transform:uppercase; letter-spacing:.03em; }
+    tr:last-child td{ border-bottom:none; }
+
+    .note-bar{
+      margin-top:12px; padding:10px 12px; border-radius:12px; background:#f5f3ff;
+      font-size:13px; color:#4c1d95; line-height:1.5; border:1px solid rgba(76,29,149,.12);
+    }
+    .watermark{
+      position:fixed; right:14px; bottom:10px; font-size:11px; letter-spacing:.18em;
+      text-transform:uppercase; color:rgba(11,42,47,0.22); pointer-events:none;
+      user-select:none; z-index:0; font-weight:800;
+    }
+    @media print{
+      body{ background:#fff; padding:0; }
+      .watermark{ display:none; }
+      .tabs, .btn-row, .print-hide{ display:none !important; }
+      .panel{ box-shadow:none; backdrop-filter:none; }
+      .card, .details{ box-shadow:none; }
+      a{ color:inherit; text-decoration:none; }
+    }
+    a{ color:#0f766e; font-weight:800; text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px; background: rgba(15,118,110,.08); color:#0f766e;
+      padding:2px 6px; border-radius:6px; border:1px solid rgba(15,118,110,.18);
+      white-space:nowrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div>
+        <div class="site-title">Patient Discussion Guide • GI history + cholestyramine + weight loss + bone health</div>
+        <h1>Clinical Nutrition &amp; Bone Support Context</h1>
+        <p class="subtitle">
+          This page summarizes patient-specific factors that may affect nutrient absorption, weight restoration, and bone health.
+          It is designed to support a focused conversation with the medical team and serve as a quick-reference history document over time.
+        </p>
+
+        <div class="meta-row">
+          <div class="chip"><strong>Patient:</strong> <span contenteditable="true">[Name / initials]</span></div>
+          <div class="chip"><strong>DOB:</strong> <span contenteditable="true">[MM/DD/YYYY]</span></div>
+          <div class="chip"><strong>Prepared by:</strong> <span contenteditable="true">[Family member name]</span></div>
+          <div class="chip"><strong>Last updated:</strong> <span id="lastUpdated"></span></div>
+        </div>
+
+        <div class="meta-row print-hide" style="margin-top:10px;">
+          <div class="chip" style="border:1px dashed rgba(15,118,110,.35);">
+            Tip: Click any <span class="kbd">[bracketed]</span> fields to edit. Then <span class="kbd">Print</span> or <span class="kbd">Save as PDF</span>.
+          </div>
+        </div>
+      </div>
+
+      <div class="pill">
+        <div><strong>Purpose</strong>: clarify absorption context &amp; support safe weight gain</div>
+        <div class="brand-mark">For clinician review</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-label="Patient summary tabs">
+        <div class="tabs" role="tablist">
+          <button class="tab-button active" data-tab="overview" type="button">Overview</button>
+          <button class="tab-button" data-tab="meds" type="button">Meds &amp; Absorption</button>
+          <button class="tab-button" data-tab="nutrition" type="button">Nutrition Options</button>
+          <button class="tab-button" data-tab="protocol" type="button">Protocol</button>
+          <button class="tab-button" data-tab="bone" type="button">Bone Support</button>
+          <button class="tab-button" data-tab="labs" type="button">Labs &amp; Questions</button>
+        </div>
+
+        <!-- OVERVIEW -->
+        <div data-view="overview">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">At-a-glance clinical context</div>
+              <div class="panel-note">
+                The patient has a history of intestinal resection and long-term cholestyramine use, with current bone issues and unintended weight loss.
+                Goal: identify absorption barriers and choose the most tolerable, effective nutrition strategy.
+              </div>
+            </div>
+            <div class="btn-row print-hide" style="margin-top:0;">
+              <button class="btn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+              <button class="btn ghost" type="button" onclick="copyShareText()">🔗 Copy share text</button>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Key history</h3>
+              <div class="muted">Edit any lines for accuracy.</div>
+              <ul class="list">
+                <li><strong>Intestinal resection:</strong> <span contenteditable="true">[portion removed ~40 years ago]</span></li>
+                <li><strong>Cholestyramine (Questran):</strong> <span contenteditable="true">[daily use ~36–38 years]</span></li>
+                <li><strong>Current concern:</strong> <span contenteditable="true">[unintended weight loss + reduced bone density / fracture risk]</span></li>
+                <li><strong>Food tolerance:</strong> <span contenteditable="true">[cannot tolerate sourdough/fermented bread]</span></li>
+              </ul>
+              <div class="tag info">Context for absorption</div>
+            </div>
+
+            <div class="card">
+              <h3>Why this matters</h3>
+              <ul class="list">
+                <li>Reduced intestinal surface area can change macronutrient and micronutrient absorption.</li>
+                <li>Long-term bile acid binding can reduce absorption of fat-soluble vitamins and fats.</li>
+                <li>Weight loss and low intake can worsen frailty and fracture risk.</li>
+              </ul>
+              <div class="tag warn">Higher deficiency risk</div>
+            </div>
+
+            <div class="card">
+              <h3>What we are asking the care team to consider</h3>
+              <ul class="list">
+                <li>Whether current nutrition approach is optimal given anatomy + cholestyramine use.</li>
+                <li>Whether supplement timing is preventing absorption.</li>
+                <li>Whether supplement forms and timing away from Questran should be reviewed.</li>
+                <li>Whether targeted lab monitoring and dietitian support are needed.</li>
+              </ul>
+              <div class="tag ok">Goal: targeted plan</div>
+            </div>
+          </div>
+
+          <div class="note-bar">
+            <strong>Important:</strong> This is not medical advice and not a request to replace the clinician’s plan.
+            It is a structured summary of risk factors and questions to support shared decision-making.
+          </div>
+        </div>
+
+        <!-- MEDS & ABSORPTION -->
+        <div data-view="meds" style="display:none;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Medications, supplement timing, and absorption risk</div>
+              <div class="panel-note">
+                Cholestyramine binds bile acids and can reduce absorption of some nutrients and other oral meds.
+                Timing and monitoring can be critical.
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3>Cholestyramine: practical timing</h3>
+              <div class="muted">
+                Common guidance: take other oral medications and vitamins <strong>at least 1 hour before</strong> or
+                <strong>4–6 hours after</strong> cholestyramine. Confirm patient-specific timing with the clinician or pharmacist.
+              </div>
+
+              <div class="callout">
+                <strong>Current schedule (edit):</strong><br/>
+                Questran times: <span contenteditable="true">[e.g., 8am + 6pm]</span><br/>
+                D3 time: <span contenteditable="true">[e.g., noon]</span><br/>
+                Other meds/supps: <span contenteditable="true">[list + times]</span>
+              </div>
+
+              <div class="tag warn">Spacing may be limiting absorption</div>
+            </div>
+
+            <div class="card">
+              <h3>Fat-soluble vitamins (higher risk context)</h3>
+              <ul class="list">
+                <li>Long-term bile acid binding can reduce absorption of: <strong>A, D, E, K</strong>.</li>
+                <li>Even with supplementation, timing and formulation can affect results.</li>
+                <li>Consider whether clinical monitoring has included these risks over time.</li>
+              </ul>
+              <div class="tag info">Consider monitoring</div>
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">Supplement forms that may matter in this patient</div>
+                <div class="details-sub">
+                  The goal is not “more supplements,” but choosing forms that may be more likely to absorb and spacing them away from cholestyramine.
+                </div>
+              </div>
+            </div>
+
+            <div class="grid">
+              <div class="card">
+                <h3>Key concept: activated vs water-miscible forms</h3>
+                <ul class="list">
+                  <li><strong>“Activated” or “methylated”</strong> usually refers to certain <strong>B vitamins</strong>, such as folate and B12.</li>
+                  <li><strong>Water-miscible / micellized / emulsified</strong> forms are more relevant to <strong>fat-soluble vitamins</strong> like A, D, E, and K.</li>
+                  <li>Because this patient has both a bowel resection history and long-term daily cholestyramine use, it is reasonable to ask whether standard supplement forms are adequate.</li>
+                </ul>
+                <div class="tag info">Form + timing discussion</div>
+              </div>
+
+              <div class="card">
+                <h3>Why Questran timing still matters</h3>
+                <ul class="list">
+                  <li>Cholestyramine can reduce absorption of some vitamins and medications by interfering with bile-dependent absorption and by binding compounds in the gut.</li>
+                  <li><strong>Spacing rule to confirm:</strong> many references advise taking other oral meds and vitamins <strong>at least 1 hour before</strong> or <strong>4–6 hours after</strong> cholestyramine.</li>
+                  <li><strong>Patient schedule (edit):</strong><br/>
+                    Questran: <span contenteditable="true">[times]</span><br/>
+                    Vitamins/supps: <span contenteditable="true">[times]</span>
+                  </li>
+                </ul>
+                <div class="tag warn">Timing may determine absorption</div>
+              </div>
+
+              <div class="card">
+                <h3>Vitamin D, K, and bone</h3>
+                <ul class="list">
+                  <li>Long-term D3 has been used, but bone issues are present now.</li>
+                  <li>In this context, it may be worth asking whether <strong>fat-soluble vitamin balance</strong> should be reviewed, including D and possibly K if clinically appropriate.</li>
+                  <li>Any change involving vitamin K should be coordinated with the medical team.</li>
+                </ul>
+                <div class="tag info">Bone + absorption context</div>
+              </div>
+
+              <div class="card">
+                <h3>Safety note: vitamin K + blood thinners</h3>
+                <ul class="list">
+                  <li>If the patient uses <strong>warfarin/Coumadin</strong> or another vitamin-K–antagonist therapy, do <strong>not</strong> add K-containing supplements without prescriber guidance.</li>
+                  <li><strong>Medication list (edit):</strong> <span contenteditable="true">[include blood thinners if any]</span></li>
+                </ul>
+                <div class="tag warn">Confirm anticoagulant status</div>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>“Forms” quick guide (for discussion):</strong>
+              <table aria-label="Supplement forms quick guide">
+                <thead>
+                  <tr>
+                    <th>Nutrient</th>
+                    <th>Why it may be an issue here</th>
+                    <th>Form to discuss</th>
+                    <th>Notes / follow-up</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Vitamin D3</strong></td>
+                    <td>Fat-soluble; absorption may be reduced when bile acids are reduced or bound.</td>
+                    <td><span contenteditable="true">Water-miscible / micellized / emulsified D3</span></td>
+                    <td contenteditable="true">Check 25(OH)D; confirm spacing away from Questran.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vitamin K</strong></td>
+                    <td>Fat-soluble; may be affected by chronic bile acid binding and may matter for bone proteins.</td>
+                    <td><span contenteditable="true">Only if clinician advises</span></td>
+                    <td contenteditable="true">Do not add if on warfarin without prescriber oversight.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Folate</strong></td>
+                    <td>Water-soluble; an activated form may be considered if conversion or status is a concern.</td>
+                    <td><span contenteditable="true">L-5-MTHF (5-MTHF)</span></td>
+                    <td contenteditable="true">Check folate status if indicated.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>B12</strong></td>
+                    <td>Absorption can be reduced after GI surgery, especially if the terminal ileum was removed.</td>
+                    <td><span contenteditable="true">High-dose oral B12 or injections, depending on clinician guidance</span></td>
+                    <td contenteditable="true">Check B12 ± MMA/homocysteine if concerned.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>A / E</strong></td>
+                    <td>Fat-soluble; long-term bile binding may increase deficiency risk in some patients.</td>
+                    <td><span contenteditable="true">Water-miscible forms if clinically indicated</span></td>
+                    <td contenteditable="true">Only supplement with clinician guidance.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Magnesium</strong></td>
+                    <td>May be low in GI disorders; supports muscle function and bone metabolism.</td>
+                    <td><span contenteditable="true">Magnesium glycinate or citrate, depending on tolerance</span></td>
+                    <td contenteditable="true">Check Mg; watch stool tolerance.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="note-bar">
+              <strong>Clinician-facing intent:</strong> This section supports a targeted discussion about absorption barriers (anatomy + cholestyramine),
+              whether supplement form and timing adjustments are appropriate, and what labs should guide decisions.
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">Advanced Nutritional Absorption &amp; Bioavailability Guide</div>
+                <div class="details-sub">
+                  Discussion points for the care team about whether cholestyramine timing, prior bowel resection,
+                  and supplement form may be limiting absorption.
+                </div>
+              </div>
+            </div>
+
+            <div class="grid">
+              <div class="card">
+                <h3>Why this matters</h3>
+                <ul class="list">
+                  <li>Cholestyramine can interfere with absorption of fat-soluble vitamins and some oral medications.</li>
+                  <li>Prior intestinal resection may reduce absorptive surface area and increase risk of selected deficiencies.</li>
+                  <li>Bone loss, weight loss, and frailty can worsen if calories, protein, or key micronutrients are not being absorbed well.</li>
+                </ul>
+                <div class="tag warn">Absorption may be limiting results</div>
+              </div>
+
+              <div class="card">
+                <h3>Supplement forms to discuss</h3>
+                <ul class="list">
+                  <li><strong>Fat-soluble vitamins:</strong> ask whether water-miscible, micellized, or emulsified forms of vitamins A, D, E, or K are more appropriate than standard softgels.</li>
+                  <li><strong>Vitamin B12:</strong> if terminal ileum resection occurred, ask whether high-dose oral B12 or injections are needed.</li>
+                  <li><strong>Magnesium and other minerals:</strong> review form and stool tolerance individually.</li>
+                </ul>
+                <div class="tag info">Form may matter</div>
+              </div>
+
+              <div class="card">
+                <h3>Important caution</h3>
+                <ul class="list">
+                  <li><strong>Vitamin K:</strong> do not add K-containing supplements without clinician guidance if there is any history of warfarin or Coumadin use.</li>
+                  <li><strong>Probiotics:</strong> not all are appropriate in shortened bowel or medically fragile patients.</li>
+                  <li><strong>NAC / glutathione:</strong> discuss only as optional topics; these are not standard replacements for proven deficiency treatment.</li>
+                </ul>
+                <div class="tag warn">Use clinician oversight</div>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Ask the Doctor:</strong>
+              <ul class="list">
+                <li>“Could Questran timing be interfering with my vitamins or medications?”</li>
+                <li>“Given my bowel resection, should we use water-miscible or micellized forms of fat-soluble vitamins?”</li>
+                <li>“Should we check vitamin D, B12, calcium, phosphorus, magnesium, and PTH?”</li>
+                <li>“Would GI dietitian support help us choose the best protein and calorie strategy for safe weight regain?”</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">Clinician questions (meds/absorption)</div>
+                <div class="details-sub">Designed for quick chart review</div>
+              </div>
+            </div>
+
+            <table aria-label="Medication and absorption questions">
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th>Question to consider</th>
+                  <th>Notes (patient-specific)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Questran timing</strong></td>
+                  <td>Are vitamins and medications being taken far enough away to avoid binding or reduced absorption?</td>
+                  <td contenteditable="true">[Add notes about current timing]</td>
+                </tr>
+                <tr>
+                  <td><strong>Fat-soluble vitamins</strong></td>
+                  <td>Should we evaluate A, D, E, or K status or consider a monitored regimen?</td>
+                  <td contenteditable="true">[Any prior deficiencies? symptoms?]</td>
+                </tr>
+                <tr>
+                  <td><strong>Bone outcomes</strong></td>
+                  <td>Is D3 alone adequate in this absorption context? Is there any need to review vitamin K status?</td>
+                  <td contenteditable="true">[DXA results? fracture history?]</td>
+                </tr>
+                <tr>
+                  <td><strong>B12 / surgery history</strong></td>
+                  <td>If the terminal ileum was resected, do we need specific B12 monitoring or replacement?</td>
+                  <td contenteditable="true">[Known details of resection]</td>
+                </tr>
+                <tr>
+                  <td><strong>Referral</strong></td>
+                  <td>Would GI + dietitian co-management help optimize weight gain and micronutrients?</td>
+                  <td contenteditable="true">[Local clinic preference]</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="note-bar">
+              Safety note: If vitamin K is considered, confirm anticoagulant status and clinician oversight first.
+            </div>
+          </div>
+        </div>
+
+        <!-- NUTRITION OPTIONS -->
+        <div data-view="nutrition" style="display:none;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Nutrition options for weight restoration</div>
+              <div class="panel-note">
+                Goal is adequate calories + tolerable protein. Choice of protein powder should match GI tolerance and absorption context.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Option A: Whey (what clinicians often choose)</h3>
+              <div class="muted">Pros</div>
+              <ul class="list">
+                <li>High-quality, complete protein; leucine-rich.</li>
+                <li>Low volume and typically easy to use.</li>
+                <li>Whey isolate may be better tolerated if lactose is an issue.</li>
+              </ul>
+              <div class="muted">Potential issues in this case</div>
+              <ul class="list">
+                <li>May worsen GI symptoms for some patients.</li>
+                <li>Does not directly address fat-soluble vitamin binding or other malabsorption drivers.</li>
+              </ul>
+              <div class="tag info">Reasonable if tolerated</div>
+            </div>
+
+            <div class="card">
+              <h3>Option B: Pea protein (plant-based alternative)</h3>
+              <div class="muted">Why it may fit this patient</div>
+              <ul class="list">
+                <li>No lactose; often gentler for sensitive GI tracts.</li>
+                <li>May be easier to maintain intake if dairy causes symptoms.</li>
+                <li>Can be paired with calorie-dense add-ins as tolerated.</li>
+              </ul>
+              <div class="tag ok">Tolerance-focused option</div>
+            </div>
+
+            <div class="card">
+              <h3>Option C: Sprouted grains / sprouted pea</h3>
+              <div class="muted">Possible role</div>
+              <ul class="list">
+                <li>Sprouting may improve mineral bioaccessibility within foods.</li>
+                <li>May be preferable if fermented breads are not tolerated.</li>
+                <li>Use cautiously if fiber worsens symptoms or early satiety limits calories.</li>
+              </ul>
+              <div class="tag warn">Helpful later / individualized</div>
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">Practical “make it work” checklist</div>
+                <div class="details-sub">Edit to match what she can tolerate</div>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="callout">
+                <strong>Current tolerated foods:</strong>
+                <div contenteditable="true" style="margin-top:6px;">
+                  [e.g., eggs, rice, bananas, soups, lactose-free yogurt, etc.]
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Foods that worsen symptoms:</strong>
+                <div contenteditable="true" style="margin-top:6px;">
+                  [e.g., sourdough/fermented breads, high-fat meals, certain fibers, etc.]
+                </div>
+              </div>
+            </div>
+
+            <ul class="list">
+              <li><strong>Calorie density matters:</strong> use small frequent meals; add calorie-dense ingredients as tolerated.</li>
+              <li><strong>Protein distribution:</strong> smaller protein doses across the day can be easier than one large shake.</li>
+              <li><strong>Symptom tracking:</strong> note stools, pain, bloating, nausea, appetite, and weight trend.</li>
+              <li><strong>Consider dietitian support:</strong> a GI-focused dietitian can tailor nutrition for anatomy + meds.</li>
+            </ul>
+
+            <div class="note-bar">
+              If weight loss persists despite adequate calories and protein, consider reassessing malabsorption drivers such as anatomy, bile acid handling, pancreatic function, inflammation, and overall intake tolerance.
+            </div>
+          </div>
+        </div>
+
+        <!-- PROTOCOL -->
+        <div data-view="protocol" style="display:none;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Targeted digestion, lining, and nutrient support</div>
+              <div class="panel-note">
+                This section summarizes the current reasoning framework for improving digestion, supporting the gut lining,
+                and addressing fat-soluble vitamin concerns in the setting of prior bowel resection and long-term cholestyramine use.
+                It is intended as a discussion guide for clinician review.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Core sequence</h3>
+              <ul class="list">
+                <li><strong>B. subtilis</strong> → prep</li>
+                <li><strong>S. boulardii</strong> → regulate</li>
+                <li><strong>Butyrate / tributyrin</strong> → fuel + repair</li>
+                <li><strong>ADEK</strong> → restore fat-soluble nutrients</li>
+              </ul>
+              <div class="tag ok">Prep → Regulate → Repair → Rebuild</div>
+            </div>
+
+            <div class="card">
+              <h3>Why this framework was built</h3>
+              <ul class="list">
+                <li>Prior intestinal resection may reduce absorptive surface area.</li>
+                <li>Long-term cholestyramine can reduce bile availability and interfere with absorption of fat-soluble vitamins.</li>
+                <li>Weight loss and bone concerns raise the importance of both calorie intake and nutrient utilization.</li>
+              </ul>
+              <div class="tag warn">Absorption context matters</div>
+            </div>
+
+            <div class="card">
+              <h3>Important positioning</h3>
+              <ul class="list">
+                <li>This section is for clinician discussion, not self-treatment.</li>
+                <li>Language is intentionally framed as <strong>may support</strong> or <strong>may improve</strong>, not guarantee.</li>
+                <li>Clinical monitoring should guide any decision to use, stop, or adjust interventions.</li>
+              </ul>
+              <div class="tag info">Discussion framework</div>
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">1) B. subtilis → “Prep”</div>
+                <div class="details-sub">
+                  Intended role: digestive preparation and reduced digestive burden.
+                </div>
+              </div>
+            </div>
+
+            <ul class="list">
+              <li>Spore-form probiotic being considered for its ability to survive stomach acid and reach the intestine.</li>
+              <li>May support extracellular breakdown of proteins through enzyme production.</li>
+              <li>May help reduce digestive burden when absorptive surface area is limited.</li>
+              <li>May also support gut barrier environment and tolerance in some patients.</li>
+            </ul>
+
+            <div class="callout">
+              <strong>Patient-specific note:</strong>
+              In this framework, B. subtilis is not being used as a generic probiotic. It is being considered for its potential role in
+              upstream food breakdown and support of a stressed digestive system.
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">2) S. boulardii → “Regulate”</div>
+                <div class="details-sub">
+                  Intended role: mucosal support, regulation, and improved tolerance.
+                </div>
+              </div>
+            </div>
+
+            <ul class="list">
+              <li>Yeast probiotic being considered for gut lining support and regulation of intestinal balance.</li>
+              <li>May help support brush-border enzyme activity and intestinal barrier integrity.</li>
+              <li>May be useful where stool instability or irritation is present.</li>
+              <li>Paired here with B. subtilis because their roles are complementary rather than redundant.</li>
+            </ul>
+
+            <div class="callout">
+              <strong>Patient-specific note:</strong>
+              In this framework, S. boulardii is meant to regulate the gut environment while B. subtilis is meant to support digestive prep.
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">3) Butyrate / tributyrin → “Fuel + Repair”</div>
+                <div class="details-sub">
+                  Intended role: direct fuel for intestinal cells and barrier support.
+                </div>
+              </div>
+            </div>
+
+            <ul class="list">
+              <li>Butyrate is a short-chain fatty acid that serves as fuel for colon cells.</li>
+              <li>May support gut barrier function, lower inflammatory stress, and improve lining stability.</li>
+              <li>Tributyrin may be discussed as an alternative delivery form depending on tolerance and clinician preference.</li>
+              <li>Secondary systemic effects discussed in the literature may include gut-brain-axis relevance, but the primary role here is gut support.</li>
+            </ul>
+
+            <div class="callout">
+              <strong>Patient-specific note:</strong>
+              In this framework, butyrate is the “repair fuel” layer that complements the probiotic strategy rather than replacing it.
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">4) ADEK → “Rebuild”</div>
+                <div class="details-sub">
+                  Intended role: address fat-soluble vitamin risk in a bile-limited setting.
+                </div>
+              </div>
+            </div>
+
+            <ul class="list">
+              <li>Because cholestyramine binds bile acids, fat-soluble vitamin absorption may be limited over time.</li>
+              <li>This raises discussion points around <strong>A, D, E, and K</strong>, especially in the presence of bone issues and weight loss.</li>
+              <li>Water-miscible, micellized, emulsified, or other enhanced-absorption forms may be more appropriate to discuss than standard oil-based softgels.</li>
+              <li>Timing away from cholestyramine remains important even when better forms are used.</li>
+            </ul>
+
+            <div class="callout">
+              <strong>Important:</strong>
+              Many references advise taking vitamins and other oral medications <strong>at least 1 hour before</strong> or
+              <strong>4–6 hours after</strong> cholestyramine. Confirm the exact schedule with the clinician or pharmacist.
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">Quick-reference flow chart</div>
+                <div class="details-sub">Portable summary for repeated visits and quick review</div>
+              </div>
+            </div>
+
+            <table aria-label="Protocol flow chart">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Main purpose</th>
+                  <th>How it fits the overall system</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>B. subtilis</strong></td>
+                  <td>Prep digestion</td>
+                  <td>May help break down nutrients into more usable forms before absorption.</td>
+                </tr>
+                <tr>
+                  <td><strong>S. boulardii</strong></td>
+                  <td>Regulate the gut environment</td>
+                  <td>May support the lining, enzyme activity, and gut stability.</td>
+                </tr>
+                <tr>
+                  <td><strong>Butyrate / tributyrin</strong></td>
+                  <td>Fuel + repair</td>
+                  <td>May nourish intestinal cells and support barrier integrity.</td>
+                </tr>
+                <tr>
+                  <td><strong>ADEK</strong></td>
+                  <td>Rebuild nutrient status</td>
+                  <td>Addresses fat-soluble vitamin concerns in a bile-limited setting.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="note-bar">
+              <strong>Summary:</strong> This framework is intended to support clinician reasoning around digestion, lining support,
+              cellular repair, and nutrient restoration in a patient with long-term cholestyramine use and prior bowel resection.
+            </div>
+          </div>
+        </div>
+
+        <!-- BONE SUPPORT -->
+        <div data-view="bone" style="display:none;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Bone support context (in an absorption-limited setting)</div>
+              <div class="panel-note">
+                Bone outcomes depend on protein/calories, vitamin D status, calcium balance, and the ability to absorb fat-soluble vitamins.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>What’s already in motion</h3>
+              <ul class="list">
+                <li><strong>Vitamin D3:</strong> <span contenteditable="true">[dose + duration]</span></li>
+                <li><strong>Calcium:</strong> <span contenteditable="true">[dietary intake / supplement / none]</span></li>
+                <li><strong>DXA/Bone findings:</strong> <span contenteditable="true">[T-scores / diagnosis]</span></li>
+              </ul>
+              <div class="tag info">Document baseline</div>
+            </div>
+
+            <div class="card">
+              <h3>What we’d like to review</h3>
+              <ul class="list">
+                <li>Is D3 level at goal? (25(OH)D)</li>
+                <li>Is calcium balance appropriate? (calcium, phosphorus, magnesium)</li>
+                <li>Is secondary hyperparathyroidism present? (PTH)</li>
+                <li>Does long-term bile acid binding increase concern for fat-soluble vitamin insufficiency?</li>
+              </ul>
+              <div class="tag warn">Higher risk context</div>
+            </div>
+
+            <div class="card">
+              <h3>Functional priorities</h3>
+              <ul class="list">
+                <li>Prevent falls, preserve strength, improve lean mass.</li>
+                <li>Protein adequacy supports muscle and bone in older adults.</li>
+                <li>Ask whether a supervised resistance or weight-bearing plan is appropriate.</li>
+              </ul>
+              <div class="tag ok">Focus on outcomes</div>
+            </div>
+          </div>
+
+          <div class="note-bar">
+            Safety note: adding vitamin K should be coordinated with the care team if there is any anticoagulant therapy or clotting history.
+          </div>
+        </div>
+
+        <!-- LABS & QUESTIONS -->
+        <div data-view="labs" style="display:none;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Suggested labs + appointment questions</div>
+              <div class="panel-note">
+                This is a “bring to visit” checklist. Clinicians decide what is appropriate.
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3>Labs to discuss (bone + absorption)</h3>
+              <ul class="list">
+                <li>25(OH) vitamin D</li>
+                <li>Calcium, phosphorus, magnesium</li>
+                <li>PTH</li>
+                <li>CBC, CMP, albumin/prealbumin (context-dependent)</li>
+                <li>Iron studies, B12, folate (if indicated)</li>
+                <li>Consider fat-soluble vitamins A/E and vitamin K status if clinically appropriate</li>
+              </ul>
+              <div class="tag info">Clinician-directed</div>
+            </div>
+
+            <div class="card">
+              <h3>Questions to ask in plain language</h3>
+              <ul class="list">
+                <li>“Could Questran be reducing absorption of my vitamins or nutrition?”</li>
+                <li>“Are my supplements timed far enough away from Questran?”</li>
+                <li>“Given my bowel resection, should we adjust my nutrition strategy?”</li>
+                <li>“If whey causes symptoms, can we use pea protein or another tolerated option?”</li>
+                <li>“What are our targets for weight, protein intake, and vitamin D level?”</li>
+                <li>“Do we need GI dietitian support to stabilize weight and nutrients?”</li>
+              </ul>
+              <div class="tag ok">Visit-ready</div>
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="details-header">
+              <div>
+                <div class="details-title">Clinician notes (freeform)</div>
+                <div class="details-sub">Paste plan updates here after the visit</div>
+              </div>
+            </div>
+            <div class="callout" contenteditable="true" style="min-height:120px;">
+              [Paste recommendations, dose changes, timing plan, follow-up labs, referrals, etc.]
+            </div>
+
+            <div class="btn-row print-hide">
+              <button class="btn secondary" type="button" onclick="expandAll()">📖 Expand all tabs</button>
+              <button class="btn ghost" type="button" onclick="collapseToTabs()">🧭 Back to tabs</button>
+            </div>
+
+            <div class="note-bar">
+              This page is intended to reduce time spent re-explaining the full history and focus the visit on actionable decisions.
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <div class="watermark">Patient Discussion Guide</div>
+
+  <script>
+    (function(){
+      const el = document.getElementById('lastUpdated');
+      const d = new Date();
+      const opts = { year: 'numeric', month: 'long', day: 'numeric' };
+      el.textContent = d.toLocaleDateString(undefined, opts);
+    })();
+
+    const buttons = document.querySelectorAll('.tab-button');
+    const views = document.querySelectorAll('[data-view]');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        buttons.forEach(b => b.classList.toggle('active', b === btn));
+        views.forEach(v => v.style.display = (v.dataset.view === target) ? 'block' : 'none');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    function copyShareText(){
+      const text =
+`Hi Doctor/Team — sharing a one-page summary of factors affecting nutrition and bone health.
+Key context: intestinal resection (~40 years ago), long-term daily cholestyramine (Questran), current weight loss and bone issues, and food tolerance limits.
+Goal: confirm supplement and medication timing around cholestyramine, consider fat-soluble vitamin risk and supplement forms, and choose a tolerable protein and calorie strategy for safe weight regain.
+
+(You can print or save the page as PDF from your browser.)`;
+      navigator.clipboard?.writeText(text).then(() => {
+        alert("Share text copied to clipboard.");
+      }).catch(() => {
+        prompt("Copy this text:", text);
+      });
+    }
+
+    function expandAll(){
+      views.forEach(v => v.style.display = 'block');
+      buttons.forEach(b => b.classList.remove('active'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function collapseToTabs(){
+      const overviewBtn = document.querySelector('.tab-button[data-tab="overview"]');
+      overviewBtn.click();
+    }
+  </script>
+</body>
+</html>
